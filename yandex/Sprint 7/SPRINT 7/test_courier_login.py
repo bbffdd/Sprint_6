@@ -14,13 +14,22 @@ class TestCourierLogin:
 
     @allure.story("Позитивный сценарий")
     @allure.severity(allure.severity_level.BLOCKER)
-    @allure.description("Проверка: курьер может авторизоваться, возвращается 200 и id")
-    def test_login_returns_200_and_id(self):
+    @allure.description("Проверка: курьер может авторизоваться, возвращается 200")
+    def test_login_returns_200(self):
         courier = register_new_courier_and_return_login_password()
         login, password, _ = courier
         payload = {"login": login, "password": password}
         response = requests.post(f"{BASE_URL}/courier/login", data=payload)
         assert response.status_code == 200
+
+    @allure.story("Позитивный сценарий")
+    @allure.severity(allure.severity_level.NORMAL)
+    @allure.description("Проверка: успешная авторизация возвращает id")
+    def test_login_returns_id(self):
+        courier = register_new_courier_and_return_login_password()
+        login, password, _ = courier
+        payload = {"login": login, "password": password}
+        response = requests.post(f"{BASE_URL}/courier/login", data=payload)
         body = response.json()
         assert "id" in body
 
