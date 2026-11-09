@@ -19,7 +19,7 @@ class TestCreateOrder:
         (None, "без цвета"),
     ])
     @allure.description("Создание заказа с различными наборами цветов")
-    def test_create_order_parametrized(self, color, description):
+    def test_create_order_returns_201_with_track(self, color, description):
         courier = register_new_courier_and_return_login_password()
         login, password, _ = courier
         login_payload = {"login": login, "password": password}
