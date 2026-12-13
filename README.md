@@ -23,3 +23,4 @@ pytest tests/test_scooter.py --alluredir=allure_results
 allure generate allure_results -o allure_report --clean
 ```
 
+# Task_1
